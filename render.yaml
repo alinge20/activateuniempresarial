@@ -1,0 +1,25 @@
+# API de Activa en Render (plan gratuito)
+services:
+  - type: web
+    name: activa-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    dockerCommand: sh -c "npm run migration:run && node --import tsx src/index.ts"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: APP_TIMEZONE
+        value: America/Bogota
+      - key: FRONTEND_URL
+        value: https://activa-pausas.netlify.app
